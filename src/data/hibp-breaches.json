@@ -2502,6 +2502,24 @@
     ]
   },
   {
+    "id": "hibp-bromcom",
+    "year": 2026,
+    "date": "2026-09-06",
+    "title": "Bromcom Data Breach",
+    "type": "cyberattack",
+    "severity": "notable",
+    "sector": "bromcom.com",
+    "affected": "Bromcom (bromcom.com)",
+    "vectorOrCause": "Exposed data classes: Email addresses",
+    "impact": "355,051 compromised accounts",
+    "summary": "In September 2026, UK education software provider Bromcom suffered a data breach involving a legacy single sign-on (SSO) registration system. The incident exposed 355k unique email addresses belonging to staff and pupils at UK schools, alongside SSO registration reference numbers. Bromcom confirmed that no passwords or authentication tokens were exposed, and that the incident did not enable access to Microsoft or Google accounts or its school management system.",
+    "postmortem": "In September 2026, UK education software provider Bromcom suffered a data breach involving a legacy single sign-on (SSO) registration system. The incident exposed 355k unique email addresses belonging to staff and pupils at UK schools, alongside SSO registration reference numbers. Bromcom confirmed that no passwords or authentication tokens were exposed, and that the incident did not enable access to Microsoft or Google accounts or its school management system. (Breach date: 2026-09-06; added to HIBP: 2026-11-23).",
+    "sourceLabel": "HIBP",
+    "sources": [
+      "https://haveibeenpwned.com/PwnedWebsites#Bromcom"
+    ]
+  },
+  {
     "id": "hibp-btcalpha",
     "year": 2021,
     "date": "2021-11-02",
@@ -2826,6 +2844,24 @@
     ]
   },
   {
+    "id": "hibp-careers360",
+    "year": 2026,
+    "date": "2026-11-14",
+    "title": "Careers360 Data Breach",
+    "type": "cyberattack",
+    "severity": "major",
+    "sector": "careers360.com",
+    "affected": "Careers360 (careers360.com)",
+    "vectorOrCause": "Exposed data classes: Academic records, Castes, Email addresses, Genders, Names, Phone numbers",
+    "impact": "3,609,421 compromised accounts",
+    "summary": "In November 2026, data allegedly taken from the Indian education and careers platform Careers360 appeared on a public hacking forum. The 22M records included 3.6M unique email addresses alongside names, phone numbers, genders and caste categories, and most also contained students' entrance exam results, including ranks and marks.",
+    "postmortem": "In November 2026, data allegedly taken from the Indian education and careers platform Careers360 appeared on a public hacking forum. The 22M records included 3.6M unique email addresses alongside names, phone numbers, genders and caste categories, and most also contained students' entrance exam results, including ranks and marks. (Breach date: 2026-11-14; added to HIBP: 2026-11-20).",
+    "sourceLabel": "HIBP",
+    "sources": [
+      "https://haveibeenpwned.com/PwnedWebsites#Careers360"
+    ]
+  },
+  {
     "id": "hibp-cargurus",
     "year": 2026,
     "date": "2026-02-14",
@@ -2925,9 +2961,9 @@
     "sector": "Online Service",
     "affected": "CastleRAT",
     "vectorOrCause": "Exposed data classes: Email addresses, Passwords",
-    "impact": "179,745 compromised accounts",
-    "summary": "In November 2026, Europol and international law enforcement partners dismantled infrastructure supporting several malware operations. Among them was CastleRAT, a remote access trojan (RAT) that enabled criminals to remotely control infected computers. Europol provided HIBP with 180k email addresses associated with CastleRAT infections, along with 893k unique passwords observed more than 3M times across accounts used on infected computers. The passwords are now searchable via Pwned Passwords.",
-    "postmortem": "In November 2026, Europol and international law enforcement partners dismantled infrastructure supporting several malware operations. Among them was CastleRAT, a remote access trojan (RAT) that enabled criminals to remotely control infected computers. Europol provided HIBP with 180k email addresses associated with CastleRAT infections, along with 893k unique passwords observed more than 3M times across accounts used on infected computers. The passwords are now searchable via Pwned Passwords. (Breach date: 2026-11-12; added to HIBP: 2026-11-13).",
+    "impact": "430,557 compromised accounts",
+    "summary": "In November 2026, Europol and international law enforcement partners dismantled infrastructure supporting several malware operations. Among them was CastleRAT, a remote access trojan (RAT) that enabled criminals to remotely control infected computers. Europol provided HIBP with 180k email addresses associated with CastleRAT infections, along with 893k unique passwords observed more than 3M times across accounts used on infected computers. Later that month, Europol provided a further 251k unique email addresses and 1.3M passwords. The passwords from both datasets are now searchable via Pwned Passwords.",
+    "postmortem": "In November 2026, Europol and international law enforcement partners dismantled infrastructure supporting several malware operations. Among them was CastleRAT, a remote access trojan (RAT) that enabled criminals to remotely control infected computers. Europol provided HIBP with 180k email addresses associated with CastleRAT infections, along with 893k unique passwords observed more than 3M times across accounts used on infected computers. Later that month, Europol provided a further 251k unique email addresses and 1.3M passwords. The passwords from both datasets are now searchable via Pwned Passwords. (Breach date: 2026-11-12; added to HIBP: 2026-11-13).",
     "sourceLabel": "HIBP",
     "sources": [
       "https://haveibeenpwned.com/PwnedWebsites#CastleRAT"
@@ -4209,6 +4245,24 @@
     "sourceLabel": "HIBP",
     "sources": [
       "https://haveibeenpwned.com/PwnedWebsites#DCHealth"
+    ]
+  },
+  {
+    "id": "hibp-decathlon",
+    "year": 2026,
+    "date": "2026-11-22",
+    "title": "Decathlon Data Breach",
+    "type": "cyberattack",
+    "severity": "notable",
+    "sector": "decathlon.fr",
+    "affected": "Decathlon (decathlon.fr)",
+    "vectorOrCause": "Exposed data classes: Email addresses, Names, Phone numbers, Physical addresses, Purchases",
+    "impact": "137,535 compromised accounts",
+    "summary": "In November 2026, French sporting goods retailer Decathlon suffered a data breach at one of its external service providers. The data was subsequently published to a popular hacking forum and contained 138k unique email addresses alongside names, phone numbers, physical addresses, order information and delivery details dating back to 2021. Decathlon confirmed the incident and stated that no passwords or banking information had been compromised.",
+    "postmortem": "In November 2026, French sporting goods retailer Decathlon suffered a data breach at one of its external service providers. The data was subsequently published to a popular hacking forum and contained 138k unique email addresses alongside names, phone numbers, physical addresses, order information and delivery details dating back to 2021. Decathlon confirmed the incident and stated that no passwords or banking information had been compromised. (Breach date: 2026-11-22; added to HIBP: 2026-11-29).",
+    "sourceLabel": "HIBP",
+    "sources": [
+      "https://haveibeenpwned.com/PwnedWebsites#Decathlon"
     ]
   },
   {
@@ -15801,6 +15855,24 @@
     "sourceLabel": "HIBP",
     "sources": [
       "https://haveibeenpwned.com/PwnedWebsites#Tokopedia"
+    ]
+  },
+  {
+    "id": "hibp-toolost",
+    "year": 2026,
+    "date": "2026-11-02",
+    "title": "Too Lost Data Breach",
+    "type": "cyberattack",
+    "severity": "major",
+    "sector": "toolost.com",
+    "affected": "Too Lost (toolost.com)",
+    "vectorOrCause": "Exposed data classes: Dates of birth, Driver's licenses, Email addresses, Government issued IDs, IP addresses, Names, Partial credit card data, Passport numbers, Passwords, Payment histories, Physical addresses, Places of birth, Social media profiles, Usernames",
+    "impact": "724,323 compromised accounts",
+    "summary": "In November 2026, an unauthorised party claimed to have obtained data from the music distributor for independent artists, Too Lost. The data contained 724k unique email addresses belonging to artists, their collaborators and fans. Some records also contained bcrypt password hashes, while a small subset included partial credit card data (last 4 digits and card type), identity verification information (in some cases, passport, driver's licence or national ID numbers), and payouts made to artists. Too Lost advised that its investigation remains ongoing, external forensic specialists have been engaged, and measures have been taken to secure affected systems and credentials. The company is also working with advisors to coordinate communications and support for affected individuals.",
+    "postmortem": "In November 2026, an unauthorised party claimed to have obtained data from the music distributor for independent artists, Too Lost. The data contained 724k unique email addresses belonging to artists, their collaborators and fans. Some records also contained bcrypt password hashes, while a small subset included partial credit card data (last 4 digits and card type), identity verification information (in some cases, passport, driver's licence or national ID numbers), and payouts made to artists. Too Lost advised that its investigation remains ongoing, external forensic specialists have been engaged, and measures have been taken to secure affected systems and credentials. The company is also working with advisors to coordinate communications and support for affected individuals. (Breach date: 2026-11-02; added to HIBP: 2026-11-20).",
+    "sourceLabel": "HIBP",
+    "sources": [
+      "https://haveibeenpwned.com/PwnedWebsites#TooLost"
     ]
   },
   {

@@ -928,8 +928,8 @@
     "affected": "GitHub (Pull Requests)",
     "vectorOrCause": "Service incident (major impact, status: resolved)",
     "impact": "Resolved 2026-11-13",
-    "summary": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
-    "postmortem": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+    "summary": "On November 16, 2026, between 09:30 and 15:55 UTC, some pull request merges on GitHub timed out. On average, 2.9% of merge attempts timed out, with a peak of 7.1% at 15:17 UTC. Some GitHub Actions workflow runs triggered by pull requests were also delayed. Git operations such as push and fetch stayed available, with higher latency. This was a repeat of a shorter event on November 13, between 13:15 and 17:50 UTC, when 1.7% of merges timed out.<br /><br />Both events had the same cause: some of the storage servers that hold Git repository data reached their disk read bandwidth limits. A merge must be written to every copy of a repository, so one overloaded server slowed merges for every repository it hosts. Read load on these servers had been growing as part of a planned move of repositories to new infrastructure. A disk configuration setting on those servers also made them read far more data than necessary, which cut their usable bandwidth roughly in half. We mitigated the incident by correcting that setting and moving some load away from the busiest servers.<br /><br />The corrected setting is now applied permanently across our storage fleet. We are adding storage capacity in the affected region and alerting on per-server disk bandwidth so we catch saturation before it affects customers. Sustained merge timeouts will now page our on-call engineers directly. We are also adding capacity checks before moving repositories or traffic onto new infrastructure.",
+    "postmortem": "On November 16, 2026, between 09:30 and 15:55 UTC, some pull request merges on GitHub timed out. On average, 2.9% of merge attempts timed out, with a peak of 7.1% at 15:17 UTC. Some GitHub Actions workflow runs triggered by pull requests were also delayed. Git operations such as push and fetch stayed available, with higher latency. This was a repeat of a shorter event on November 13, between 13:15 and 17:50 UTC, when 1.7% of merges timed out.<br /><br />Both events had the same cause: some of the storage servers that hold Git repository data reached their disk read bandwidth limits. A merge must be written to every copy of a repository, so one overloaded server slowed merges for every repository it hosts. Read load on these servers had been growing as part of a planned move of repositories to new infrastructure. A disk configuration setting on those servers also made them read far more data than necessary, which cut their usable bandwidth roughly in half. We mitigated the incident by correcting that setting and moving some load away from the busiest servers.<br /><br />The corrected setting is now applied permanently across our storage fleet. We are adding storage capacity in the affected region and alerting on per-server disk bandwidth so we catch saturation before it affects customers. Sustained merge timeouts will now page our on-call engineers directly. We are also adding capacity checks before moving repositories or traffic onto new infrastructure.",
     "sourceLabel": "Statuspage",
     "sources": [
       "https://stspg.io/qzj7qjdcr8jc"
@@ -964,8 +964,8 @@
     "affected": "GitHub (Webhooks)",
     "vectorOrCause": "Service incident (minor impact, status: resolved)",
     "impact": "Resolved 2026-11-12",
-    "summary": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
-    "postmortem": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+    "summary": "On November 12, 2026, between 17:59 UTC and 19:05 UTC, the GitHub Webhooks API experienced elevated latency and timeouts. During this time, about 1.23% of Webhooks API requests were slower than normal or timed out, peaking at about 3.63% of requests for a short period. 0.14% of webhook API requests failed during the incident. Webhook deliveries were unaffected. We traced the slow responses to elevated latency in an upstream database service that the Webhooks API depends on. Latency returned to normal at 19:05 UTC, and we continued to monitor until we resolved the incident at 19:33 UTC. We are working with our database provider to understand the cause and are improving our playbooks to detect degradations more quickly.",
+    "postmortem": "On November 12, 2026, between 17:59 UTC and 19:05 UTC, the GitHub Webhooks API experienced elevated latency and timeouts. During this time, about 1.23% of Webhooks API requests were slower than normal or timed out, peaking at about 3.63% of requests for a short period. 0.14% of webhook API requests failed during the incident. Webhook deliveries were unaffected. We traced the slow responses to elevated latency in an upstream database service that the Webhooks API depends on. Latency returned to normal at 19:05 UTC, and we continued to monitor until we resolved the incident at 19:33 UTC. We are working with our database provider to understand the cause and are improving our playbooks to detect degradations more quickly.",
     "sourceLabel": "Statuspage",
     "sources": [
       "https://stspg.io/ns57pv7lmynl"
@@ -982,8 +982,8 @@
     "affected": "GitHub (Webhooks, Actions, Pages, Copilot)",
     "vectorOrCause": "Service incident (critical impact, status: resolved)",
     "impact": "Resolved 2026-11-11",
-    "summary": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
-    "postmortem": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+    "summary": "On November 11, 2026, from 20:05 to 21:02 UTC, customers experienced delayed or failed Actions workflow starts, webhook errors and delivery delays, slower GitHub Apps API requests, and reduced availability of Copilot features, including Code Review. GitHub Pages builds were also delayed.<br /><br />Nearly all GitHub Actions runs triggered between 20:18 and 20:55 UTC were delayed or failed, leaving approximately 3.4 million partially created runs that are being canceled. No GitHub Pages deployments completed during the incident. In the Central US data residency stamp, between 20:06 and 20:50 UTC, about 63% of webhook API requests failed and 27% of deliveries were not recorded; those deliveries reached their destinations but remain unavailable to view or redeliver. Between approximately 20:20 and 21:00 UTC, Copilot code review on github.com completed 87% fewer reviews than normal and some other Copilot features were also unavailable.<br /><br />The disruption was caused by an Azure Cosmos DB regional outage affecting database accounts used by these services. Per Cosmos’s RCA, a configuration change to the Central US gateways exposed a latent race condition under a specific high-load traffic pattern, causing gateway crashes and health-probe failures. Cosmos mitigated by rolling back the change. Service health recovered around 21:02 UTC, and the queued Actions backlog finished processing by 21:21 UTC.<br /><br />Our follow-up work focuses on validating regional database failover across affected services and developing tested recovery procedures. We are also improving recovery tools to quickly clear stuck Actions checks and runs after incidents so they do not remain uncancelable or block pull request merges.",
+    "postmortem": "On November 11, 2026, from 20:05 to 21:02 UTC, customers experienced delayed or failed Actions workflow starts, webhook errors and delivery delays, slower GitHub Apps API requests, and reduced availability of Copilot features, including Code Review. GitHub Pages builds were also delayed.<br /><br />Nearly all GitHub Actions runs triggered between 20:18 and 20:55 UTC were delayed or failed, leaving approximately 3.4 million partially created runs that are being canceled. No GitHub Pages deployments completed during the incident. In the Central US data residency stamp, between 20:06 and 20:50 UTC, about 63% of webhook API requests failed and 27% of deliveries were not recorded; those deliveries reached their destinations but remain unavailable to view or redeliver. Between approximately 20:20 and 21:00 UTC, Copilot code review on github.com completed 87% fewer reviews than normal and some other Copilot features were also unavailable.<br /><br />The disruption was caused by an Azure Cosmos DB regional outage affecting database accounts used by these services. Per Cosmos’s RCA, a configuration change to the Central US gateways exposed a latent race condition under a specific high-load traffic pattern, causing gateway crashes and health-probe failures. Cosmos mitigated by rolling back the change. Service health recovered around 21:02 UTC, and the queued Actions backlog finished processing by 21:21 UTC.<br /><br />Our follow-up work focuses on validating regional database failover across affected services and developing tested recovery procedures. We are also improving recovery tools to quickly clear stuck Actions checks and runs after incidents so they do not remain uncancelable or block pull request merges.",
     "sourceLabel": "Statuspage",
     "sources": [
       "https://stspg.io/jdjlq5zjyl48"
@@ -1000,8 +1000,8 @@
     "affected": "GitHub (Webhooks)",
     "vectorOrCause": "Service incident (minor impact, status: resolved)",
     "impact": "Resolved 2026-11-11",
-    "summary": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
-    "postmortem": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+    "summary": "On November 11, 2026, from 20:05 to 21:02 UTC, customers experienced delayed or failed Actions workflow starts, webhook errors and delivery delays, slower GitHub Apps API requests, and reduced availability of Copilot features, including Code Review. GitHub Pages builds were also delayed. See https://www.githubstatus.com/incidents/dvy0t3mvh1lg for further analysis.<br /><br />In the Central US data residency stamp, between 20:06 and 20:50 UTC, about 63% of webhook API requests failed and 27% of deliveries were not recorded; those deliveries reached their destinations but remain unavailable to view or redeliver.<br /><br />The disruption was caused by an Azure Cosmos DB regional outage affecting database accounts used by these services. Per Cosmos's RCA, a configuration change to the Central US gateways exposed a latent race condition under a specific high-load traffic pattern, causing gateway crashes and health-probe failures. Cosmos mitigated by rolling back the change.<br /><br />Our follow-up work focuses on validating regional database failover across affected services and improving tested recovery procedures.",
+    "postmortem": "On November 11, 2026, from 20:05 to 21:02 UTC, customers experienced delayed or failed Actions workflow starts, webhook errors and delivery delays, slower GitHub Apps API requests, and reduced availability of Copilot features, including Code Review. GitHub Pages builds were also delayed. See https://www.githubstatus.com/incidents/dvy0t3mvh1lg for further analysis.<br /><br />In the Central US data residency stamp, between 20:06 and 20:50 UTC, about 63% of webhook API requests failed and 27% of deliveries were not recorded; those deliveries reached their destinations but remain unavailable to view or redeliver.<br /><br />The disruption was caused by an Azure Cosmos DB regional outage affecting database accounts used by these services. Per Cosmos's RCA, a configuration change to the Central US gateways exposed a latent race condition under a specific high-load traffic pattern, causing gateway crashes and health-probe failures. Cosmos mitigated by rolling back the change.<br /><br />Our follow-up work focuses on validating regional database failover across affected services and improving tested recovery procedures.",
     "sourceLabel": "Statuspage",
     "sources": [
       "https://stspg.io/r0jrtx03yvll"
@@ -1090,8 +1090,8 @@
     "affected": "GitHub",
     "vectorOrCause": "Service incident (minor impact, status: resolved)",
     "impact": "Resolved 2026-11-09",
-    "summary": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
-    "postmortem": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+    "summary": "On November 9, 2026, GitHub.com experienced intermittent timeouts between approximately 05:10 and 08:15 UTC. Across that full window, 6.5% of recorded requests to github.com timed out, with a five-minute peak of 13.9% between 07:40 and 07:45 UTC. Release downloads were more affected: 38.5% of recorded requests timed out, peaking at 76% during that same five-minute interval. The two main error waves lasted about two hours and ten minutes in total, with recovery between them. The errors affected repository browsing and disrupted some CI workflows and Copilot code review jobs. Contrary to our earlier updates, follow-up analysis confirmed at least 6,236 authenticated requests that timed out, affecting activity feeds, access to uploaded attachments and repository archive downloads. Errors occurred during elevated traffic to our web infrastructure that handles unauthenticated requests. Impact was mitigated when traffic causing pressure on this system was alleviated. Our follow-up work focuses on improving capacity monitoring, traffic prioritization improvements, and automated protection against traffic spikes.",
+    "postmortem": "On November 9, 2026, GitHub.com experienced intermittent timeouts between approximately 05:10 and 08:15 UTC. Across that full window, 6.5% of recorded requests to github.com timed out, with a five-minute peak of 13.9% between 07:40 and 07:45 UTC. Release downloads were more affected: 38.5% of recorded requests timed out, peaking at 76% during that same five-minute interval. The two main error waves lasted about two hours and ten minutes in total, with recovery between them. The errors affected repository browsing and disrupted some CI workflows and Copilot code review jobs. Contrary to our earlier updates, follow-up analysis confirmed at least 6,236 authenticated requests that timed out, affecting activity feeds, access to uploaded attachments and repository archive downloads. Errors occurred during elevated traffic to our web infrastructure that handles unauthenticated requests. Impact was mitigated when traffic causing pressure on this system was alleviated. Our follow-up work focuses on improving capacity monitoring, traffic prioritization improvements, and automated protection against traffic spikes.",
     "sourceLabel": "Statuspage",
     "sources": [
       "https://stspg.io/jztczfplj6yb"
@@ -1108,8 +1108,8 @@
     "affected": "GitHub (API Requests)",
     "vectorOrCause": "Service incident (minor impact, status: resolved)",
     "impact": "Resolved 2026-11-08",
-    "summary": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
-    "postmortem": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+    "summary": "On November 8, 2026, between 08:43 and 12:29 UTC, unauthenticated requests to github.com and the GitHub REST API experienced elevated error rates. During this period, 11.3% of unauthenticated requests and 46.1% of release asset download requests failed. Authenticated requests were largely unaffected.<br /><br />Initial errors occurred in a backend service handling unauthenticated web traffic. A subsequent traffic spike caused high CPU utilization on servers in our caching layer. Some servers remained unhealthy after the spike ended, prolonging the disruption. We restored service by restarting caching software and rebooting affected servers.<br /><br />We are improving monitoring to detect these failures sooner, investigating why affected servers did not recover automatically, and reviewing caching behavior to better protect backend services during failures.",
+    "postmortem": "On November 8, 2026, between 08:43 and 12:29 UTC, unauthenticated requests to github.com and the GitHub REST API experienced elevated error rates. During this period, 11.3% of unauthenticated requests and 46.1% of release asset download requests failed. Authenticated requests were largely unaffected.<br /><br />Initial errors occurred in a backend service handling unauthenticated web traffic. A subsequent traffic spike caused high CPU utilization on servers in our caching layer. Some servers remained unhealthy after the spike ended, prolonging the disruption. We restored service by restarting caching software and rebooting affected servers.<br /><br />We are improving monitoring to detect these failures sooner, investigating why affected servers did not recover automatically, and reviewing caching behavior to better protect backend services during failures.",
     "sourceLabel": "Statuspage",
     "sources": [
       "https://stspg.io/5yt31mfmyc6p"
@@ -1198,8 +1198,8 @@
     "affected": "GitHub (Git Operations, API Requests, Issues, Pull Requests, Actions)",
     "vectorOrCause": "Service incident (major impact, status: resolved)",
     "impact": "Resolved 2026-11-04",
-    "summary": "On November 4, 2026, beginning at approximately 09:35 UTC, customers experienced intermittent errors and delays across several GitHub services, including Pull Requests, Issues, APIs, Git operations, and Actions.<br />The disruption was caused by a shared database reaching capacity. We restored service by switching to another database host. Recovery began around 11:24 UTC, and the remaining Actions impact was mitigated by 11:43 UTC. The incident was resolved at 11:50 UTC.<br />We have since made changes to reduce database load, increased capacity, and added monitoring to help identify similar problems earlier. We are also improving our recovery procedures.",
-    "postmortem": "On November 4, 2026, beginning at approximately 09:35 UTC, customers experienced intermittent errors and delays across several GitHub services, including Pull Requests, Issues, APIs, Git operations, and Actions.<br />The disruption was caused by a shared database reaching capacity. We restored service by switching to another database host. Recovery began around 11:24 UTC, and the remaining Actions impact was mitigated by 11:43 UTC. The incident was resolved at 11:50 UTC.<br />We have since made changes to reduce database load, increased capacity, and added monitoring to help identify similar problems earlier. We are also improving our recovery procedures.",
+    "summary": "n November 4, 2026, between 09:35 UTC and 11:43 UTC, customers experienced intermittent errors and timeouts across GitHub.com, primarily on actions that write data. At peak, about 20% of pull request write operations (such as merging, commenting, and reviewing) failed, along with about 10% of issue creates and edits and 10–15% of project item edits. Git pushes over SSH, REST and GraphQL API requests, code scanning uploads, releases, and package operations were also affected, and about 1% of Actions runs were delayed by more than five minutes or failed to start. Overall, nearly 4% of all requests to GitHub.com failed at the worst point. Reads were largely unaffected, and retrying a failed action a short time later usually succeeded.<br /><br />The incident was triggered by a burst of concurrent updates to the same database record, which tied up all available connections to one of our primary databases. Although that contention cleared, the backlog of waiting requests kept our database connection layer overloaded, and it did not recover on its own. We mitigated the incident by failing over to a new primary database host. Most services recovered by 11:31 UTC, and Actions recovered by 11:43 UTC.<br /><br />Since the incident, we have disabled the code path that triggered the contention, increased the processing capacity of our database connection layer by 50%, and added alerting to detect this type of overload earlier. We are also improving our procedures so we can fail over sooner in similar situations.",
+    "postmortem": "n November 4, 2026, between 09:35 UTC and 11:43 UTC, customers experienced intermittent errors and timeouts across GitHub.com, primarily on actions that write data. At peak, about 20% of pull request write operations (such as merging, commenting, and reviewing) failed, along with about 10% of issue creates and edits and 10–15% of project item edits. Git pushes over SSH, REST and GraphQL API requests, code scanning uploads, releases, and package operations were also affected, and about 1% of Actions runs were delayed by more than five minutes or failed to start. Overall, nearly 4% of all requests to GitHub.com failed at the worst point. Reads were largely unaffected, and retrying a failed action a short time later usually succeeded.<br /><br />The incident was triggered by a burst of concurrent updates to the same database record, which tied up all available connections to one of our primary databases. Although that contention cleared, the backlog of waiting requests kept our database connection layer overloaded, and it did not recover on its own. We mitigated the incident by failing over to a new primary database host. Most services recovered by 11:31 UTC, and Actions recovered by 11:43 UTC.<br /><br />Since the incident, we have disabled the code path that triggered the contention, increased the processing capacity of our database connection layer by 50%, and added alerting to detect this type of overload earlier. We are also improving our procedures so we can fail over sooner in similar situations.",
     "sourceLabel": "Statuspage",
     "sources": [
       "https://stspg.io/18blsgwnbyy6"
@@ -1216,8 +1216,8 @@
     "affected": "GitHub",
     "vectorOrCause": "Service incident (minor impact, status: resolved)",
     "impact": "Resolved 2026-11-04",
-    "summary": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
-    "postmortem": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+    "summary": "On November 4, 2026, between approximately 03:40 UTC and 10:01 UTC, some Copilot agent users experienced errors listing and creating agent tasks. On average, 1.22% of requests were failed, with a peak of 2.68% over a ten-minute interval.<br /><br />The issue occurred when increased task-list traffic and expensive queries exhausted shared database capacity. We mitigated the broader impact by disabling a client experiment and temporarily restricting task-list requests from the affected client. Task-list requests remained restricted after the wider service recovered; we removed the blanket restriction on November 6 and continued a gradual rollout.<br /><br />We’ve since improved task-list queries, moved rate limiting to separate infrastructure and added capacity monitoring. We’re continuing to reduce unnecessary client requests and validate capacity before expanding the rollout to reduce the chance of recurrence.",
+    "postmortem": "On November 4, 2026, between approximately 03:40 UTC and 10:01 UTC, some Copilot agent users experienced errors listing and creating agent tasks. On average, 1.22% of requests were failed, with a peak of 2.68% over a ten-minute interval.<br /><br />The issue occurred when increased task-list traffic and expensive queries exhausted shared database capacity. We mitigated the broader impact by disabling a client experiment and temporarily restricting task-list requests from the affected client. Task-list requests remained restricted after the wider service recovered; we removed the blanket restriction on November 6 and continued a gradual rollout.<br /><br />We’ve since improved task-list queries, moved rate limiting to separate infrastructure and added capacity monitoring. We’re continuing to reduce unnecessary client requests and validate capacity before expanding the rollout to reduce the chance of recurrence.",
     "sourceLabel": "Statuspage",
     "sources": [
       "https://stspg.io/hj74883wgn0t"
@@ -1252,8 +1252,8 @@
     "affected": "GitHub (API Requests, Issues, Copilot)",
     "vectorOrCause": "Service incident (minor impact, status: resolved)",
     "impact": "Resolved 2026-11-03",
-    "summary": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
-    "postmortem": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+    "summary": "On November 3, 2026, between 12:34 and 13:51 UTC, some users experienced authentication failures and errors with the REST and GraphQL APIs, pull requests, Issues, and GitHub Copilot. On average, the error rate was 0.46% and peaked at 0.98% of API requests. Copilot API errors averaged 2.0% and peaked at 3.1%.<br /><br />This was caused by a bug in our process for replacing control-plane servers in one of our compute clusters. When a replacement server did not receive a timely response from the existing cluster, it incorrectly created a separate cluster. This stopped traffic from reaching much of the cluster's capacity and overloaded the authentication servers that were still handling requests.<br /><br />We mitigated the incident by removing the incorrectly configured server.<br />We are also fixing the replacement logic and adding safeguards to prevent servers in this state from serving traffic.",
+    "postmortem": "On November 3, 2026, between 12:34 and 13:51 UTC, some users experienced authentication failures and errors with the REST and GraphQL APIs, pull requests, Issues, and GitHub Copilot. On average, the error rate was 0.46% and peaked at 0.98% of API requests. Copilot API errors averaged 2.0% and peaked at 3.1%.<br /><br />This was caused by a bug in our process for replacing control-plane servers in one of our compute clusters. When a replacement server did not receive a timely response from the existing cluster, it incorrectly created a separate cluster. This stopped traffic from reaching much of the cluster's capacity and overloaded the authentication servers that were still handling requests.<br /><br />We mitigated the incident by removing the incorrectly configured server.<br />We are also fixing the replacement logic and adding safeguards to prevent servers in this state from serving traffic.",
     "sourceLabel": "Statuspage",
     "sources": [
       "https://stspg.io/h1xqhrcn5gqn"
@@ -1270,8 +1270,8 @@
     "affected": "GitHub (Copilot AI Model Providers)",
     "vectorOrCause": "Service incident (minor impact, status: resolved)",
     "impact": "Resolved 2026-11-02",
-    "summary": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
-    "postmortem": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+    "summary": "On November 2, 2026, between 17:30 and 18:10 UTC, background tasks such as generating commit messages in GitHub Copilot were degraded. This was due to elevated errors with GPT-5.4 nano, a utility model. The elevated errors originated from an issue with an upstream model provider. No models that users could pick in the model picker were impacted. Service recovered when the upstream provider released a fix. We are working with the provider to understand the root cause and prevent similar issues from occurring going forward.",
+    "postmortem": "On November 2, 2026, between 17:30 and 18:10 UTC, background tasks such as generating commit messages in GitHub Copilot were degraded. This was due to elevated errors with GPT-5.4 nano, a utility model. The elevated errors originated from an issue with an upstream model provider. No models that users could pick in the model picker were impacted. Service recovered when the upstream provider released a fix. We are working with the provider to understand the root cause and prevent similar issues from occurring going forward.",
     "sourceLabel": "Statuspage",
     "sources": [
       "https://stspg.io/ns6pj9qy9glb"
@@ -1324,8 +1324,8 @@
     "affected": "GitHub (Issues, Pages)",
     "vectorOrCause": "Service incident (critical impact, status: resolved)",
     "impact": "Resolved 2026-10-30",
-    "summary": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
-    "postmortem": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+    "summary": "On October 30, 2026, between 14:20 and 14:29 UTC, customers experienced errors across multiple GitHub services. Affected services include Git operations, GraphQL and REST API, Pull Requests, and Issues. At peak, about 3.5% of API requests failed. <br /><br />The incident was caused by slow database requests that held connections open longer than expected, which used all available connections to one of our primary databases. Service recovered at 14:29 UTC once connections were released. <br /><br />Since the incident, we have fixed the code path that held connections open and increased the processing capacity of our database connection layer. We are also improving alerting for this type of overload.",
+    "postmortem": "On October 30, 2026, between 14:20 and 14:29 UTC, customers experienced errors across multiple GitHub services. Affected services include Git operations, GraphQL and REST API, Pull Requests, and Issues. At peak, about 3.5% of API requests failed. <br /><br />The incident was caused by slow database requests that held connections open longer than expected, which used all available connections to one of our primary databases. Service recovered at 14:29 UTC once connections were released. <br /><br />Since the incident, we have fixed the code path that held connections open and increased the processing capacity of our database connection layer. We are also improving alerting for this type of overload.",
     "sourceLabel": "Statuspage",
     "sources": [
       "https://stspg.io/6p81rf34z4nc"
@@ -1396,8 +1396,8 @@
     "affected": "GitHub (API Requests, Issues, Pull Requests, Actions)",
     "vectorOrCause": "Service incident (minor impact, status: resolved)",
     "impact": "Resolved 2026-10-26",
-    "summary": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
-    "postmortem": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+    "summary": "On October 26, 2026, between 17:52 and 18:49 UTC, some customers experienced slower response times across the Checks API, Issues, Pull Requests, GraphQL, Notifications, and related services. Impact was limited to requests served from one of our datacenter sites. Some GraphQL requests failed, and some notifications were delayed. Among GraphQL requests served from the affected site, the average error rate was 5.68%, with a peak five-minute error rate of 14.32%. <br /><br />Unusually large requests for contribution history overwhelmed part of our database infrastructure, causing a backlog. Requests continued reaching the slow component rather than being redirected to healthy systems. Restarting the component restored its performance. The incident was marked mitigated at 18:46 UTC and resolved at 18:57 UTC. <br /><br />We are adding limits to these requests, improving alerts to detect overload sooner, and strengthening automatic redirection to healthy systems.",
+    "postmortem": "On October 26, 2026, between 17:52 and 18:49 UTC, some customers experienced slower response times across the Checks API, Issues, Pull Requests, GraphQL, Notifications, and related services. Impact was limited to requests served from one of our datacenter sites. Some GraphQL requests failed, and some notifications were delayed. Among GraphQL requests served from the affected site, the average error rate was 5.68%, with a peak five-minute error rate of 14.32%. <br /><br />Unusually large requests for contribution history overwhelmed part of our database infrastructure, causing a backlog. Requests continued reaching the slow component rather than being redirected to healthy systems. Restarting the component restored its performance. The incident was marked mitigated at 18:46 UTC and resolved at 18:57 UTC. <br /><br />We are adding limits to these requests, improving alerts to detect overload sooner, and strengthening automatic redirection to healthy systems.",
     "sourceLabel": "Statuspage",
     "sources": [
       "https://stspg.io/0622ty903b4d"
@@ -1468,8 +1468,8 @@
     "affected": "GitHub (API Requests, Issues, Pull Requests, Actions, Packages)",
     "vectorOrCause": "Service incident (minor impact, status: resolved)",
     "impact": "Resolved 2026-10-23",
-    "summary": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
-    "postmortem": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+    "summary": "On October 22, 2026, between 14:55 and 17:28 UTC, search on GitHub.com was degraded. Search-backed features in Issues, Pull Requests, Projects, Actions, Packages, and some REST API endpoints returned errors or incomplete results. On average, 21% of search requests failed, peaking at 52%. Running Actions workflows, uploading and downloading packages, and Git operations were not affected. <br /><br />This was due to the proxies that route requests to our search clusters running out of CPU while setting up encrypted connections. Requests that timed out were retried, which added more load and kept the proxies overloaded. The search clusters themselves remained healthy. <br /><br />We mitigated the incident by adding proxy capacity, after which search recovered at 17:28 UTC. <br /><br />We have started reducing the CPU cost of these encrypted connections. We are also working to make search retries adjustable during an incident without a deployment, and to alert on search failures sooner. Together these will reduce our time to detection and mitigation of issues like this one in the future.",
+    "postmortem": "On October 22, 2026, between 14:55 and 17:28 UTC, search on GitHub.com was degraded. Search-backed features in Issues, Pull Requests, Projects, Actions, Packages, and some REST API endpoints returned errors or incomplete results. On average, 21% of search requests failed, peaking at 52%. Running Actions workflows, uploading and downloading packages, and Git operations were not affected. <br /><br />This was due to the proxies that route requests to our search clusters running out of CPU while setting up encrypted connections. Requests that timed out were retried, which added more load and kept the proxies overloaded. The search clusters themselves remained healthy. <br /><br />We mitigated the incident by adding proxy capacity, after which search recovered at 17:28 UTC. <br /><br />We have started reducing the CPU cost of these encrypted connections. We are also working to make search retries adjustable during an incident without a deployment, and to alert on search failures sooner. Together these will reduce our time to detection and mitigation of issues like this one in the future.",
     "sourceLabel": "Statuspage",
     "sources": [
       "https://stspg.io/sx51v1tlpqjc"
@@ -1504,8 +1504,8 @@
     "affected": "GitHub (Webhooks, Pull Requests, Actions)",
     "vectorOrCause": "Service incident (critical impact, status: resolved)",
     "impact": "Resolved 2026-10-21",
-    "summary": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
-    "postmortem": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+    "summary": "On October 21, 2026, between 13:22 UTC and 19:22 UTC, several GitHub services were delayed due to degradation of our internal event streaming platform. <br /><br />Pull request updates, push webhooks, and push-triggered Actions workflows were delayed by up to 33 minutes until 15:36 UTC. Actions status updates were delayed by up to 33 minutes until 16:16 UTC, holding up some merges and deployments that wait on checks. Webhook deliveries and live updates were delayed by up to 25 minutes until 16:52 UTC. Audit log events were delayed by up to two hours. <br /><br />This was due to servers in the platform running out of memory caused by client reconnections without sufficient retry backoff. We mitigated the incident by moving the busiest workloads to less-loaded servers and adding capacity. <br /><br />We have since added reconnection backoff and added server capacity. We are building a solution for auto-rebalancing connections across servers, and splitting the platform into smaller, isolated clusters to reduce blast radius and time to mitigation of issues like this one in the future.",
+    "postmortem": "On October 21, 2026, between 13:22 UTC and 19:22 UTC, several GitHub services were delayed due to degradation of our internal event streaming platform. <br /><br />Pull request updates, push webhooks, and push-triggered Actions workflows were delayed by up to 33 minutes until 15:36 UTC. Actions status updates were delayed by up to 33 minutes until 16:16 UTC, holding up some merges and deployments that wait on checks. Webhook deliveries and live updates were delayed by up to 25 minutes until 16:52 UTC. Audit log events were delayed by up to two hours. <br /><br />This was due to servers in the platform running out of memory caused by client reconnections without sufficient retry backoff. We mitigated the incident by moving the busiest workloads to less-loaded servers and adding capacity. <br /><br />We have since added reconnection backoff and added server capacity. We are building a solution for auto-rebalancing connections across servers, and splitting the platform into smaller, isolated clusters to reduce blast radius and time to mitigation of issues like this one in the future.",
     "sourceLabel": "Statuspage",
     "sources": [
       "https://stspg.io/gnnt0tx9nxmk"
@@ -4508,10 +4508,10 @@
     "severity": "notable",
     "sector": "AI Infrastructure",
     "affected": "OpenAI",
-    "vectorOrCause": "Service incident (minor impact, status: monitoring)",
-    "impact": "Status: monitoring",
-    "summary": "We are monitoring the affected services to confirm recovery. Delays in cost data are still expected.",
-    "postmortem": "We are monitoring the affected services to confirm recovery. Delays in cost data are still expected.",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-16",
+    "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
+    "postmortem": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
     "sourceLabel": "Statuspage",
     "sources": []
   },
@@ -7148,5 +7148,1403 @@
     "sources": [
       "https://zerodha.com/marketintel/bulletin/105569/postmortem-trading-and-hanging-orders-on-12th-april-2018"
     ]
+  },
+  {
+    "id": "sp-cloudflare-0s1hpgsin7u8",
+    "year": 2026,
+    "date": "2026-12-01",
+    "title": "Cloudflare: Elevated errors for R2 uploads in Eastern North America",
+    "type": "crash",
+    "severity": "major",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (R2)",
+    "vectorOrCause": "Service incident (major impact, status: investigating)",
+    "impact": "Status: investigating",
+    "summary": "Cloudflare is investigating an increase in errors for Cloudflare R2. Some requests to write objects (for example PutObject and UploadPart) to buckets located in Eastern North America are failing with HTTP 500 or 503 errors, and some requests are slower than normal.  Retrying failed requests is likely to succeed. \n\nWe are working to resolve the issue and will provide an update as soon as more information is available.",
+    "postmortem": "Cloudflare is investigating an increase in errors for Cloudflare R2. Some requests to write objects (for example PutObject and UploadPart) to buckets located in Eastern North America are failing with HTTP 500 or 503 errors, and some requests are slower than normal.  Retrying failed requests is likely to succeed. \n\nWe are working to resolve the issue and will provide an update as soon as more information is available.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/0s1hpgsin7u8"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-24in41ymi5yy",
+    "year": 2026,
+    "date": "2026-12-01",
+    "title": "Cloudflare: Cloudflare Workers API Availabiity",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Workers)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-12-01",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/24in41ymi5yy"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-9dgc2jxsnhbv",
+    "year": 2026,
+    "date": "2026-12-01",
+    "title": "Cloudflare: Network Performance Issues in Eastern North America",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Network)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-12-01",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/9dgc2jxsnhbv"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-9lpxs06u3wc2",
+    "year": 2026,
+    "date": "2026-12-01",
+    "title": "Cloudflare: Cloudflare Dashboard and API errors",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Dashboard, API)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-12-01",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/9lpxs06u3wc2"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-9j0v2pfm08sk",
+    "year": 2026,
+    "date": "2026-12-01",
+    "title": "Cloudflare: Cloudflare Analytics API Increased Latency",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Analytics)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-12-01",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/9j0v2pfm08sk"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-16xh271yzdvu",
+    "year": 2026,
+    "date": "2026-12-01",
+    "title": "Cloudflare: Network Performance Issues in Seoul, South Korea",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Seoul, South Korea - (ICN))",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-12-01",
+    "summary": "Between 2026-12-01 00:00 UTC and 2026-12-01 02:06 UTC, customers may have experienced increased latency for traffic connectivity to Seoul, South Korea. This issue is now resolved",
+    "postmortem": "Between 2026-12-01 00:00 UTC and 2026-12-01 02:06 UTC, customers may have experienced increased latency for traffic connectivity to Seoul, South Korea. This issue is now resolved",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/16xh271yzdvu"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-zjz0mjlrqcm1",
+    "year": 2026,
+    "date": "2026-11-30",
+    "title": "Cloudflare: Cloudflare Workers API errors during script uploads",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Workers, Dashboard, API)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-30",
+    "summary": "This incident has been resolved. Between 23:14 and 23:25 UTC, some Workers script uploads failed or timed out. Workers that were already deployed were not affected. Uploads that failed during this window can be retried.",
+    "postmortem": "This incident has been resolved. Between 23:14 and 23:25 UTC, some Workers script uploads failed or timed out. Workers that were already deployed were not affected. Uploads that failed during this window can be retried.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/zjz0mjlrqcm1"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-41yg9vcjbt2a",
+    "year": 2026,
+    "date": "2026-11-30",
+    "title": "Cloudflare: R2 elevated 500 errors",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (R2)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-30",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/41yg9vcjbt2a"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-w4ln07q2sqx0",
+    "year": 2026,
+    "date": "2026-11-30",
+    "title": "Cloudflare: R2 elevated 500 errors",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (R2)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-30",
+    "summary": "Cloudflare has resolved an issue that caused elevated rates of 500 errors in South Asia on 30 November from 06:00 to 12:41 UTC. Services have returned to normal operation during this time.",
+    "postmortem": "Cloudflare has resolved an issue that caused elevated rates of 500 errors in South Asia on 30 November from 06:00 to 12:41 UTC. Services have returned to normal operation during this time.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/w4ln07q2sqx0"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-sq6rtkl7zldz",
+    "year": 2026,
+    "date": "2026-11-30",
+    "title": "Cloudflare: Network Performance Issues in Paris, France",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-30",
+    "summary": "Cloudflare investigated issues with network performance in Paris, France. \nWe worked to analyse and mitigate this problem.",
+    "postmortem": "Cloudflare investigated issues with network performance in Paris, France. \nWe worked to analyse and mitigate this problem.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/sq6rtkl7zldz"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-l5uf6ck9jgpb",
+    "year": 2026,
+    "date": "2026-11-29",
+    "title": "Cloudflare: Availability issues affecting Workers AI Deepgram models",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Workers AI)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-29",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/l5uf6ck9jgpb"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-l6xx47tc04v3",
+    "year": 2026,
+    "date": "2026-11-28",
+    "title": "Cloudflare: Elevated error rates on subset of R2 requests",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (R2)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-28",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/l6xx47tc04v3"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-gi1o8ptw764t",
+    "year": 2026,
+    "date": "2026-11-28",
+    "title": "Cloudflare: Increased HTTP 5xx Errors in Bangkok, Thailand region",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-28",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/gi1o8ptw764t"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-27xnfvjy0n6j",
+    "year": 2026,
+    "date": "2026-11-28",
+    "title": "Cloudflare: Email Delivery Delays",
+    "type": "crash",
+    "severity": "critical",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Dashboard)",
+    "vectorOrCause": "Service incident (critical impact, status: resolved)",
+    "impact": "Resolved 2026-11-28",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/27xnfvjy0n6j"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-j7ihgms4mvhb",
+    "year": 2026,
+    "date": "2026-11-28",
+    "title": "Cloudflare: Elevated Errors for Cloudflare Workers Subrequests",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Workers, Atlanta, United States - (ATL), Columbus, United States - (CMH), Dallas, United States - (DFW), São Paulo, Brazil - (GRU))",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-28",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/j7ihgms4mvhb"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-955xa7dtx0ca",
+    "year": 2026,
+    "date": "2026-11-27",
+    "title": "Cloudflare: Cloudflare University website unavailable",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-27",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/955xa7dtx0ca"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-xiqj67vl5pqm",
+    "year": 2026,
+    "date": "2026-11-26",
+    "title": "Cloudflare: Cloudflare Dashboard and Cloudflare API service issues",
+    "type": "crash",
+    "severity": "major",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Dashboard, API)",
+    "vectorOrCause": "Service incident (major impact, status: resolved)",
+    "impact": "Resolved 2026-11-26",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/xiqj67vl5pqm"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-filussqshtfq",
+    "year": 2026,
+    "date": "2026-11-26",
+    "title": "Cloudflare: AI Gateway – Elevated errors for Gemini 4 models using Unified Billing",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (AI Gateway)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-26",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/filussqshtfq"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-6crqy1zulybd",
+    "year": 2026,
+    "date": "2026-11-26",
+    "title": "Cloudflare: Workers AI - Deepseek Flash increased errors",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Workers AI)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-26",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/6crqy1zulybd"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-mkudgr09g9ax",
+    "year": 2026,
+    "date": "2026-11-26",
+    "title": "Cloudflare: RealTimeKit Recording Delays",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (RealtimeKit)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-26",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/mkudgr09g9ax"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-qlwszxx4667e",
+    "year": 2026,
+    "date": "2026-11-26",
+    "title": "Cloudflare: Cloudflare Billing Issues",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Subscriptions, R2)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-26",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/qlwszxx4667e"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-ef6928vi0mic",
+    "year": 2026,
+    "date": "2026-11-25",
+    "title": "Cloudflare: Elevated R2 Latency",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Stream, Pipelines, R2)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-26",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/ef6928vi0mic"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-2quqh864hxdi",
+    "year": 2026,
+    "date": "2026-11-25",
+    "title": "Cloudflare: Elevated R2 errors for buckets in APAC region",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (R2)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-25",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/2quqh864hxdi"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-vk87u9j2g6if",
+    "year": 2026,
+    "date": "2026-11-25",
+    "title": "Cloudflare: Some customers cannot create monitors",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Notifications)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-25",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/vk87u9j2g6if"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-xufkpdtfdglk",
+    "year": 2026,
+    "date": "2026-11-25",
+    "title": "Cloudflare: Firewall Configuration Delay",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Network, Firewall)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-25",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/xufkpdtfdglk"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-no721jcnlrbh",
+    "year": 2026,
+    "date": "2026-11-24",
+    "title": "Cloudflare: Magic Transit Degraded Performance",
+    "type": "crash",
+    "severity": "major",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Magic Transit)",
+    "vectorOrCause": "Service incident (major impact, status: resolved)",
+    "impact": "Resolved 2026-11-25",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/no721jcnlrbh"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-lqojvojhdcjv",
+    "year": 2026,
+    "date": "2026-11-25",
+    "title": "Cloudflare: Elevated number of 5xx errors in Frankfurt",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Network, Frankfurt, Germany - (FRA))",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-25",
+    "summary": "Between 02:35-02:45 UTC customers reaching Frankfurt, DE, may have experienced an elevated number of 5xx errors.",
+    "postmortem": "Between 02:35-02:45 UTC customers reaching Frankfurt, DE, may have experienced an elevated number of 5xx errors.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/lqojvojhdcjv"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-k8utv1c3ubf2",
+    "year": 2026,
+    "date": "2026-11-24",
+    "title": "Cloudflare: R2 elevated errors and timeouts for requests from South America",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (R2)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-25",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/k8utv1c3ubf2"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-x5ma22sji8wi",
+    "year": 2026,
+    "date": "2026-11-24",
+    "title": "Cloudflare: Issues with Email Routing in France",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Email Routing)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-24",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/x5ma22sji8wi"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-00dp7cliyqqt",
+    "year": 2026,
+    "date": "2026-11-23",
+    "title": "Cloudflare: Cloudflare Workers API – Delayed or Inconsistent Responses",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Workers)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-24",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/00dp7cliyqqt"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-kwqke6nmketa",
+    "year": 2026,
+    "date": "2026-11-24",
+    "title": "Cloudflare: Increased HTTP 530 Errors in Seattle",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare",
+    "vectorOrCause": "Service incident (none impact, status: resolved)",
+    "impact": "Resolved 2026-11-24",
+    "summary": "Cloudflare investigated an increased level of HTTP 530 errors in Seattle between 19:55 - 20:39 UTC. We worked to analyse and mitigate this problem, and the issue has since been resolved.",
+    "postmortem": "Cloudflare investigated an increased level of HTTP 530 errors in Seattle between 19:55 - 20:39 UTC. We worked to analyse and mitigate this problem, and the issue has since been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/kwqke6nmketa"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-idlaxmxz4unz",
+    "year": 2026,
+    "date": "2026-11-24",
+    "title": "Cloudflare: Increased Errors for Durable Objects in Seattle",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Durable Objects, Seattle, United States - (SEA))",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-24",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/idlaxmxz4unz"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-nosp2iizzvc7",
+    "year": 2026,
+    "date": "2026-11-23",
+    "title": "Cloudflare: Elevated latency in Frankfurt",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Network, Frankfurt, Germany - (FRA))",
+    "vectorOrCause": "Service incident (none impact, status: resolved)",
+    "impact": "Resolved 2026-11-23",
+    "summary": "Between 04:18-04:28 UTC some customers reaching Frankfurt, DE may have experienced elevated latency.",
+    "postmortem": "Between 04:18-04:28 UTC some customers reaching Frankfurt, DE may have experienced elevated latency.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/nosp2iizzvc7"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-pnfv9wfy2q4y",
+    "year": 2026,
+    "date": "2026-11-23",
+    "title": "Cloudflare: Increased HTTP 5xx Errors in Brussels",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Network, Brussels, Belgium - (BRU))",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-23",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/pnfv9wfy2q4y"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-5siv904vn94q",
+    "year": 2026,
+    "date": "2026-11-22",
+    "title": "Cloudflare: Single-File Cache Purge Delays",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (CDN Cache Purge)",
+    "vectorOrCause": "Service incident (none impact, status: resolved)",
+    "impact": "Resolved 2026-11-22",
+    "summary": "Cloudflare identified an issue that delayed a small subset of single file cache purge requests between 19:21 and 20:21 UTC on November 22, 2026. Affected requests were submitted through Cloudflare data centers in parts of Europe, the Middle East and Africa. For these requests, cached content in other Cloudflare data centers worldwide could remain stale for up to approximately 60 minutes before the purge completed. \n\nAll delayed purges have since completed, and this incident has been resolved.",
+    "postmortem": "Cloudflare identified an issue that delayed a small subset of single file cache purge requests between 19:21 and 20:21 UTC on November 22, 2026. Affected requests were submitted through Cloudflare data centers in parts of Europe, the Middle East and Africa. For these requests, cached content in other Cloudflare data centers worldwide could remain stale for up to approximately 60 minutes before the purge completed. \n\nAll delayed purges have since completed, and this incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/5siv904vn94q"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-d2m4kw94ut4f",
+    "year": 2026,
+    "date": "2026-11-22",
+    "title": "Cloudflare: Network Performance Issues in Chicago datacenter (ORD)",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Durable Objects, D1, Chicago, United States - (ORD), R2)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-22",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/d2m4kw94ut4f"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-oz6to8yacrxe",
+    "year": 2026,
+    "date": "2026-11-20",
+    "title": "Cloudflare: Network Performance Issues in Washington, DC datacenter (IAD)",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Network)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-21",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/oz6to8yacrxe"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-akjr7qn5o622",
+    "year": 2026,
+    "date": "2026-11-20",
+    "title": "Cloudflare: Cache Purging Delays in Milan",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (CDN Cache Purge)",
+    "vectorOrCause": "Service incident (none impact, status: resolved)",
+    "impact": "Resolved 2026-11-20",
+    "summary": "This incident is now resolved.",
+    "postmortem": "This incident is now resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/akjr7qn5o622"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-xsgbfncq7of7",
+    "year": 2026,
+    "date": "2026-11-20",
+    "title": "Cloudflare: Cache Purging Delays in Amsterdam",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (CDN Cache Purge)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-20",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/xsgbfncq7of7"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-iysf3fasf7wn",
+    "year": 2026,
+    "date": "2026-11-20",
+    "title": "Cloudflare: Cloudflare Dashboard and Cloudflare API service issues in EU region",
+    "type": "crash",
+    "severity": "major",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare",
+    "vectorOrCause": "Service incident (major impact, status: resolved)",
+    "impact": "Resolved 2026-11-20",
+    "summary": "Cloudflare has resolved API and dashboard issues in the EU region.",
+    "postmortem": "Cloudflare has resolved API and dashboard issues in the EU region.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/iysf3fasf7wn"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-4lv21sf5fzhm",
+    "year": 2026,
+    "date": "2026-11-20",
+    "title": "Cloudflare: Network Performance Issues in Miami",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Miami, United States - (MIA))",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-20",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/4lv21sf5fzhm"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-pfwuex7qix27",
+    "year": 2026,
+    "date": "2026-11-20",
+    "title": "Cloudflare:  R2 and Durable Objects availability issues",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Durable Objects, R2)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-20",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/pfwuex7qix27"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-ljrvdciu7syf",
+    "year": 2026,
+    "date": "2026-11-19",
+    "title": "Cloudflare: Observability ingestion delay and query failures",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Workers, Workers Observability)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-19",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/ljrvdciu7syf"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-5pe5mb9fefi8",
+    "year": 2026,
+    "date": "2026-11-19",
+    "title": "Cloudflare: Durable Objects and D1 – Increased Errors",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Durable Objects, D1)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-19",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/5pe5mb9fefi8"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-sd2sya0mc6df",
+    "year": 2026,
+    "date": "2026-11-19",
+    "title": "Cloudflare: Cloudflare Access Issue",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Access)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-19",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/sd2sya0mc6df"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-f33c51cw0ojd",
+    "year": 2026,
+    "date": "2026-11-18",
+    "title": "Cloudflare: Degraded connectivity between Europe and Asia Pacific",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Cache Reserve, D1, R2)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-19",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/f33c51cw0ojd"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-9zpa7own49hb",
+    "year": 2026,
+    "date": "2026-11-18",
+    "title": "Cloudflare: Increased latency on Analytics API (GraphQL) queries",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-18",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/9zpa7own49hb"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-2wjvsj2kqt07",
+    "year": 2026,
+    "date": "2026-11-18",
+    "title": "Cloudflare: R2 Downloads Stalling in Japan",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (R2)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-18",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/2wjvsj2kqt07"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-76lqmua6x3tk",
+    "year": 2026,
+    "date": "2026-11-18",
+    "title": "Cloudflare: Network Performance Issues in North America",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Network)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-18",
+    "summary": "Between approximately 07:00 UTC and 10:00 UTC Cloudflare investigated issues with network performance in North America. This has since been resolved.",
+    "postmortem": "Between approximately 07:00 UTC and 10:00 UTC Cloudflare investigated issues with network performance in North America. This has since been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/76lqmua6x3tk"
+    ]
+  },
+  {
+    "id": "sp-cloudflare-njt9j3k2zdfw",
+    "year": 2026,
+    "date": "2026-11-18",
+    "title": "Cloudflare: Network disruption across multiple colocations in India",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Cloud & Edge Networking",
+    "affected": "Cloudflare (Ahmedabad, India - (AMD), Hyderabad, India - (HYD), Kanpur, India - (KNU), Mumbai, India - (BOM), Nagpur, India - (NAG), New Delhi, India - (DEL), Patna, India - (PAT))",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-18",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://www.cloudflarestatus.com/incidents/njt9j3k2zdfw"
+    ]
+  },
+  {
+    "id": "sp-github-r2ffm5ty5sfc",
+    "year": 2026,
+    "date": "2026-12-01",
+    "title": "GitHub: Increased latency for GitHub notifications",
+    "type": "crash",
+    "severity": "major",
+    "sector": "Developer Infrastructure",
+    "affected": "GitHub",
+    "vectorOrCause": "Service incident (major impact, status: resolved)",
+    "impact": "Resolved 2026-12-01",
+    "summary": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+    "postmortem": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://stspg.io/y5qt5d0rtsxh"
+    ]
+  },
+  {
+    "id": "sp-github-6j7gctcffjyj",
+    "year": 2026,
+    "date": "2026-12-01",
+    "title": "GitHub: Intermittent Issues with Release Downloads",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Developer Infrastructure",
+    "affected": "GitHub",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-12-01",
+    "summary": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+    "postmortem": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://stspg.io/f3bpwqxlk6tb"
+    ]
+  },
+  {
+    "id": "sp-github-q0dkk20h8d4g",
+    "year": 2026,
+    "date": "2026-12-01",
+    "title": "GitHub: Temporary degradation of Copilot Connectors (Preview)",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Developer Infrastructure",
+    "affected": "GitHub",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-12-01",
+    "summary": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+    "postmortem": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://stspg.io/g5s9k33j80fq"
+    ]
+  },
+  {
+    "id": "sp-github-0fj57jwq889s",
+    "year": 2026,
+    "date": "2026-11-29",
+    "title": "GitHub: Incident with Actions",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Developer Infrastructure",
+    "affected": "GitHub (Actions)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-29",
+    "summary": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+    "postmortem": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://stspg.io/16fzv2z31r0q"
+    ]
+  },
+  {
+    "id": "sp-github-m0wvf9pt3l0l",
+    "year": 2026,
+    "date": "2026-11-25",
+    "title": "GitHub: LFS degradation for some customers",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Developer Infrastructure",
+    "affected": "GitHub",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-26",
+    "summary": "On November 25, 2026, between 21:30 UTC and 00:28 UTC, Git Large File Storage (LFS) operations on github.com were degraded. During this time, an average of 2% of Git LFS requests failed, peaking at 4%. Many more requests initially failed but succeeded when Git LFS clients automatically retried them, which caused slower uploads and downloads for affected users. Other Git operations were not affected. This was due to a large volume of automated, unauthenticated traffic that overwhelmed the Git LFS servers in one of our regions, leaving them unable to respond to requests in time.<br /><br />We mitigated the incident by moving most Git LFS traffic from the affected region to other regions with more capacity. Error rates returned to normal by 00:28 UTC.<br /><br />We are working to limit the impact of high-volume unauthenticated traffic on Git LFS, and to add capacity in the affected region, to prevent similar disruptions in the future.",
+    "postmortem": "On November 25, 2026, between 21:30 UTC and 00:28 UTC, Git Large File Storage (LFS) operations on github.com were degraded. During this time, an average of 2% of Git LFS requests failed, peaking at 4%. Many more requests initially failed but succeeded when Git LFS clients automatically retried them, which caused slower uploads and downloads for affected users. Other Git operations were not affected. This was due to a large volume of automated, unauthenticated traffic that overwhelmed the Git LFS servers in one of our regions, leaving them unable to respond to requests in time.<br /><br />We mitigated the incident by moving most Git LFS traffic from the affected region to other regions with more capacity. Error rates returned to normal by 00:28 UTC.<br /><br />We are working to limit the impact of high-volume unauthenticated traffic on Git LFS, and to add capacity in the affected region, to prevent similar disruptions in the future.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://stspg.io/ywpzwl4yl621"
+    ]
+  },
+  {
+    "id": "sp-github-qn8mfv6q5hlx",
+    "year": 2026,
+    "date": "2026-11-25",
+    "title": "GitHub: Investigating degraded experiences across GitHub products",
+    "type": "crash",
+    "severity": "critical",
+    "sector": "Developer Infrastructure",
+    "affected": "GitHub (Git Operations, Webhooks, API Requests, Issues, Pull Requests, Actions, Packages, Pages)",
+    "vectorOrCause": "Service incident (critical impact, status: resolved)",
+    "impact": "Resolved 2026-11-25",
+    "summary": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+    "postmortem": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://stspg.io/5qj9j0p5g4cr"
+    ]
+  },
+  {
+    "id": "sp-github-189rrqcfhc75",
+    "year": 2026,
+    "date": "2026-11-25",
+    "title": "GitHub: MAI Code 2 Degredation",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Developer Infrastructure",
+    "affected": "GitHub (Copilot AI Model Providers)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-25",
+    "summary": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+    "postmortem": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://stspg.io/djn1brd9cmzj"
+    ]
+  },
+  {
+    "id": "sp-github-m0wx9qml7yjh",
+    "year": 2026,
+    "date": "2026-11-25",
+    "title": "GitHub: Disruption with Code Completions and Next Edit Suggestions",
+    "type": "crash",
+    "severity": "critical",
+    "sector": "Developer Infrastructure",
+    "affected": "GitHub",
+    "vectorOrCause": "Service incident (critical impact, status: resolved)",
+    "impact": "Resolved 2026-11-25",
+    "summary": "Between 23:10 UTC on November 24, 2026 and 01:15 UTC on November 25, 2026, code suggestions in IDEs with GitHub Copilot were degraded across all regions. Affected users did not receive inline code completions or Next Edit Suggestions for failed requests. Across combined code completion and Next Edit Suggestions requests, 34.2% failed on average, peaking at 51.6%.<br /><br />The incident was caused by an account-level configuration change that was incompatible with the custom models serving these features. Affected model backends across all regions entered a crash loop and rejected requests. We began reverting the configuration change at 00:36 UTC; error rates dropped below 1% by 01:05 UTC and service returned to normal across all regions by 01:15 UTC.<br /><br />Since the incident we have configured per-deployment controls so changes are validated and rolled out selectively by deployment.",
+    "postmortem": "Between 23:10 UTC on November 24, 2026 and 01:15 UTC on November 25, 2026, code suggestions in IDEs with GitHub Copilot were degraded across all regions. Affected users did not receive inline code completions or Next Edit Suggestions for failed requests. Across combined code completion and Next Edit Suggestions requests, 34.2% failed on average, peaking at 51.6%.<br /><br />The incident was caused by an account-level configuration change that was incompatible with the custom models serving these features. Affected model backends across all regions entered a crash loop and rejected requests. We began reverting the configuration change at 00:36 UTC; error rates dropped below 1% by 01:05 UTC and service returned to normal across all regions by 01:15 UTC.<br /><br />Since the incident we have configured per-deployment controls so changes are validated and rolled out selectively by deployment.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://stspg.io/bk5200jsb13k"
+    ]
+  },
+  {
+    "id": "sp-github-d56dzxzzlw0b",
+    "year": 2026,
+    "date": "2026-11-24",
+    "title": "GitHub: Degraded Availability for MAI Code 2 in Copilot",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Developer Infrastructure",
+    "affected": "GitHub (Copilot AI Model Providers)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-24",
+    "summary": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+    "postmortem": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://stspg.io/d5wbprv122kh"
+    ]
+  },
+  {
+    "id": "sp-github-m310qbkfm3ww",
+    "year": 2026,
+    "date": "2026-11-19",
+    "title": "GitHub: Disruption with some GitHub services",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Developer Infrastructure",
+    "affected": "GitHub",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-19",
+    "summary": "Between November 5, 2026, at 18:02 UTC and November 19, 2026, at 18:05 UTC, GitHub users experienced unexpected expiration of their web browser sessions despite continued activity, requiring them to login. An authentication change introduced an issue that caused web requests to bypass the session activity updates and cookie renewal that normally extend session lifetime. Affected sessions consequently expired when they reached their initial expiration time.<br /><br />We mitigated the incident by deploying a fix to ensure that continued web activity renews session expiration and browser cookies.<br /><br />We are adding monitoring to detect unexpected drops in session renewal activity, helping us catch similar issues sooner and reduce their impact on users.",
+    "postmortem": "Between November 5, 2026, at 18:02 UTC and November 19, 2026, at 18:05 UTC, GitHub users experienced unexpected expiration of their web browser sessions despite continued activity, requiring them to login. An authentication change introduced an issue that caused web requests to bypass the session activity updates and cookie renewal that normally extend session lifetime. Affected sessions consequently expired when they reached their initial expiration time.<br /><br />We mitigated the incident by deploying a fix to ensure that continued web activity renews session expiration and browser cookies.<br /><br />We are adding monitoring to detect unexpected drops in session renewal activity, helping us catch similar issues sooner and reduce their impact on users.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://stspg.io/pvjz2g01trc7"
+    ]
+  },
+  {
+    "id": "sp-github-gp7nhc88bwv9",
+    "year": 2026,
+    "date": "2026-11-19",
+    "title": "GitHub: Degraded availability for GPT-6 Luna in Copilot",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Developer Infrastructure",
+    "affected": "GitHub (Copilot AI Model Providers)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-19",
+    "summary": "On November 19, 2026, between 15:38 and 16:18 UTC, GitHub Copilot requests using the GPT-6 Luna model experienced degraded availability. During this time, an average of 45% of GPT-6 Luna requests failed, peaking at 63%. Copilot Fusion Max was also temporarily unavailable during this incident. Users could continue using Copilot by selecting a different model.<br /><br />The degradation was caused by an issue with an upstream model provider. GitHub engineers detected the issue through automated monitoring, worked with the provider to resolve it, and restored full service. Error rates returned to normal by 16:18 UTC, and Copilot Fusion Max was available again by 16:25 UTC. We are working to improve the availability of Copilot Fusion against such model provider outages in the future.",
+    "postmortem": "On November 19, 2026, between 15:38 and 16:18 UTC, GitHub Copilot requests using the GPT-6 Luna model experienced degraded availability. During this time, an average of 45% of GPT-6 Luna requests failed, peaking at 63%. Copilot Fusion Max was also temporarily unavailable during this incident. Users could continue using Copilot by selecting a different model.<br /><br />The degradation was caused by an issue with an upstream model provider. GitHub engineers detected the issue through automated monitoring, worked with the provider to resolve it, and restored full service. Error rates returned to normal by 16:18 UTC, and Copilot Fusion Max was available again by 16:25 UTC. We are working to improve the availability of Copilot Fusion against such model provider outages in the future.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://stspg.io/vv0kzmyd9wqs"
+    ]
+  },
+  {
+    "id": "sp-github-891rm8181xdf",
+    "year": 2026,
+    "date": "2026-11-18",
+    "title": "GitHub: Degraded Availability for MAI Code 2 Flash in Copilot",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Developer Infrastructure",
+    "affected": "GitHub (Copilot AI Model Providers)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-18",
+    "summary": "On November 18, 2026, between 08:29 and 08:56 UTC, GitHub Copilot experienced degradation affecting the MAI Code 2 Flash model, causing elevated error rates for users. No other models were impacted, and users could continue using Copilot by selecting another model or Copilot Fusion.<br /><br />The degradation was caused by an infrastructure issue following a configuration change made while addressing an issue with an upstream model provider. We mitigated the incident by rebalancing load within our infrastructure, and service was restored by 08:56 UTC. GitHub is working to further improve the resiliency of the service to prevent similar incidents in the future.",
+    "postmortem": "On November 18, 2026, between 08:29 and 08:56 UTC, GitHub Copilot experienced degradation affecting the MAI Code 2 Flash model, causing elevated error rates for users. No other models were impacted, and users could continue using Copilot by selecting another model or Copilot Fusion.<br /><br />The degradation was caused by an infrastructure issue following a configuration change made while addressing an issue with an upstream model provider. We mitigated the incident by rebalancing load within our infrastructure, and service was restored by 08:56 UTC. GitHub is working to further improve the resiliency of the service to prevent similar incidents in the future.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://stspg.io/3sbmvyy2ctyx"
+    ]
+  },
+  {
+    "id": "sp-github-2zfqmghmg3s3",
+    "year": 2026,
+    "date": "2026-11-16",
+    "title": "GitHub: Incident with Pull Requests",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Developer Infrastructure",
+    "affected": "GitHub (Pull Requests, Actions)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-16",
+    "summary": "On November 16, 2026, between 09:30 and 15:55 UTC, some pull request merges on GitHub timed out. On average, 2.9% of merge attempts timed out, with a peak of 7.1% at 15:17 UTC. Some GitHub Actions workflow runs triggered by pull requests were also delayed. Git operations such as push and fetch stayed available, with higher latency. This was a repeat of a shorter event on November 13, between 13:15 and 17:50 UTC, when 1.7% of merges timed out.<br /><br />Both events had the same cause: some of the storage servers that hold Git repository data reached their disk read bandwidth limits. A merge must be written to every copy of a repository, so one overloaded server slowed merges for every repository it hosts. Read load on these servers had been growing as part of a planned move of repositories to new infrastructure. A disk configuration setting on those servers also made them read far more data than necessary, which cut their usable bandwidth roughly in half. We mitigated the incident by correcting that setting and moving some load away from the busiest servers.<br /><br />The corrected setting is now applied permanently across our storage fleet. We are adding storage capacity in the affected region and alerting on per-server disk bandwidth so we catch saturation before it affects customers. Sustained merge timeouts will now page our on-call engineers directly. We are also adding capacity checks before moving repositories or traffic onto new infrastructure.",
+    "postmortem": "On November 16, 2026, between 09:30 and 15:55 UTC, some pull request merges on GitHub timed out. On average, 2.9% of merge attempts timed out, with a peak of 7.1% at 15:17 UTC. Some GitHub Actions workflow runs triggered by pull requests were also delayed. Git operations such as push and fetch stayed available, with higher latency. This was a repeat of a shorter event on November 13, between 13:15 and 17:50 UTC, when 1.7% of merges timed out.<br /><br />Both events had the same cause: some of the storage servers that hold Git repository data reached their disk read bandwidth limits. A merge must be written to every copy of a repository, so one overloaded server slowed merges for every repository it hosts. Read load on these servers had been growing as part of a planned move of repositories to new infrastructure. A disk configuration setting on those servers also made them read far more data than necessary, which cut their usable bandwidth roughly in half. We mitigated the incident by correcting that setting and moving some load away from the busiest servers.<br /><br />The corrected setting is now applied permanently across our storage fleet. We are adding storage capacity in the affected region and alerting on per-server disk bandwidth so we catch saturation before it affects customers. Sustained merge timeouts will now page our on-call engineers directly. We are also adding capacity checks before moving repositories or traffic onto new infrastructure.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://stspg.io/ljtn69jlt087"
+    ]
+  },
+  {
+    "id": "sp-discord-9x7ysmxtswkn",
+    "year": 2026,
+    "date": "2026-11-16",
+    "title": "Discord: Issues detected",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Communications",
+    "affected": "Discord (API)",
+    "vectorOrCause": "Service incident (none impact, status: resolved)",
+    "impact": "Resolved 2026-11-16",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://stspg.io/c6b1zz4k64tl"
+    ]
+  },
+  {
+    "id": "sp-reddit-jzcjy0pjq70s",
+    "year": 2026,
+    "date": "2026-11-16",
+    "title": "Reddit: Apple iOS App - Apple Account login issues",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "Social Media",
+    "affected": "Reddit (Native Mobile Apps)",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-16",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://stspg.io/p1cwzf1yhftr"
+    ]
+  },
+  {
+    "id": "sp-vercel-l0msz49j1f81",
+    "year": 2026,
+    "date": "2026-11-24",
+    "title": "Vercel: Errors when starting Sandboxes from private Container Registry images",
+    "type": "crash",
+    "severity": "major",
+    "sector": "Cloud & Hosting",
+    "affected": "Vercel",
+    "vectorOrCause": "Service incident (major impact, status: resolved)",
+    "impact": "Resolved 2026-11-24",
+    "summary": "Sandbox creations or resumes using private VCR images returned a 404 error for teams that previously had access to those images, between 13:10 and 13:56 UTC. This issue has been resolved.",
+    "postmortem": "Sandbox creations or resumes using private VCR images returned a 404 error for teams that previously had access to those images, between 13:10 and 13:56 UTC. This issue has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://stspg.io/txm5qwd8t2p0"
+    ]
+  },
+  {
+    "id": "sp-vercel-c83fx5n8008f",
+    "year": 2026,
+    "date": "2026-11-18",
+    "title": "Vercel: Delays in observability data",
+    "type": "crash",
+    "severity": "major",
+    "sector": "Cloud & Hosting",
+    "affected": "Vercel (AI Gateway, Observability, Queues, Workflow)",
+    "vectorOrCause": "Service incident (major impact, status: resolved)",
+    "impact": "Resolved 2026-11-18",
+    "summary": "This incident has been resolved.",
+    "postmortem": "This incident has been resolved.",
+    "sourceLabel": "Statuspage",
+    "sources": [
+      "https://stspg.io/mskmcg5p67tp"
+    ]
+  },
+  {
+    "id": "sp-openai-01M8T24AK7PJH9Z9TBXH58SY6X",
+    "year": 2026,
+    "date": "2026-12-02",
+    "title": "OpenAI: Elevated errors with ChatGPT conversations",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "AI Infrastructure",
+    "affected": "OpenAI",
+    "vectorOrCause": "Service incident (minor impact, status: monitoring)",
+    "impact": "Status: monitoring",
+    "summary": "We’ve applied a mitigation to help this issue; some errors may continue to occur. We are monitoring the issue and will continue to update.",
+    "postmortem": "We’ve applied a mitigation to help this issue; some errors may continue to occur. We are monitoring the issue and will continue to update.",
+    "sourceLabel": "Statuspage",
+    "sources": []
+  },
+  {
+    "id": "sp-openai-01M8SCPQM8AA90GBT7FDYV7M0Q",
+    "year": 2026,
+    "date": "2026-12-01",
+    "title": "OpenAI: Degraded performance with Dots and Chat",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "AI Infrastructure",
+    "affected": "OpenAI",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-12-01",
+    "summary": "A fix has been deployed and all affected services are operating normally again.",
+    "postmortem": "A fix has been deployed and all affected services are operating normally again.",
+    "sourceLabel": "Statuspage",
+    "sources": []
+  },
+  {
+    "id": "sp-openai-01M8S0Z6V5Y4DN225ZCHTWNE3Z",
+    "year": 2026,
+    "date": "2026-12-01",
+    "title": "OpenAI: Elevated errors with ChatGPT conversations and Codex thread creation and resumption",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "AI Infrastructure",
+    "affected": "OpenAI",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-12-01",
+    "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
+    "postmortem": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
+    "sourceLabel": "Statuspage",
+    "sources": []
+  },
+  {
+    "id": "sp-openai-01M8R1HB3Z8JBC95KCZCD4DBJA",
+    "year": 2026,
+    "date": "2026-12-01",
+    "title": "OpenAI: Errors viewing API usage",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "AI Infrastructure",
+    "affected": "OpenAI",
+    "vectorOrCause": "Service incident (none impact, status: resolved)",
+    "impact": "Resolved 2026-12-01",
+    "summary": "We’ve resolved the errors affecting the API usage dashboard and Organization Usage API for date ranges that include December 1 (UTC). We’re continuing to verify usage data for some affected organizations.",
+    "postmortem": "We’ve resolved the errors affecting the API usage dashboard and Organization Usage API for date ranges that include December 1 (UTC). We’re continuing to verify usage data for some affected organizations.",
+    "sourceLabel": "Statuspage",
+    "sources": []
+  },
+  {
+    "id": "sp-openai-01M8Q3A3E2TK4QGQPWT2TBS7YZ",
+    "year": 2026,
+    "date": "2026-11-30",
+    "title": "OpenAI: Elevated errors in ChatGPT",
+    "type": "crash",
+    "severity": "major",
+    "sector": "AI Infrastructure",
+    "affected": "OpenAI",
+    "vectorOrCause": "Service incident (major impact, status: resolved)",
+    "impact": "Resolved 2026-11-30",
+    "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
+    "postmortem": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
+    "sourceLabel": "Statuspage",
+    "sources": []
+  },
+  {
+    "id": "sp-openai-01M8PEZ6ST0071XMVZ4067FTR0",
+    "year": 2026,
+    "date": "2026-11-30",
+    "title": "OpenAI: Elevated errors when loading or resuming conversations in ChatGPT Work and Codex",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "AI Infrastructure",
+    "affected": "OpenAI",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-30",
+    "summary": "All impacted services have now fully recovered.",
+    "postmortem": "All impacted services have now fully recovered.",
+    "sourceLabel": "Statuspage",
+    "sources": []
+  },
+  {
+    "id": "sp-openai-01M89RGC3STKK2MT53TXHFMY4H",
+    "year": 2026,
+    "date": "2026-11-25",
+    "title": "OpenAI: Elevated errors with Codex GitHub reviews and pull request merges",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "AI Infrastructure",
+    "affected": "OpenAI",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-26",
+    "summary": "The GitHub service disruption has been resolved. Codex automated GitHub pull request reviews and merges are operating normally",
+    "postmortem": "The GitHub service disruption has been resolved. Codex automated GitHub pull request reviews and merges are operating normally",
+    "sourceLabel": "Statuspage",
+    "sources": []
+  },
+  {
+    "id": "sp-openai-01M898HVZGXFV2XC4775CG9GF8",
+    "year": 2026,
+    "date": "2026-11-25",
+    "title": "OpenAI: ChatGPT, ChatGPT Work, and Codex Cloud are experiencing elevated conversation errors",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "AI Infrastructure",
+    "affected": "OpenAI",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-25",
+    "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
+    "postmortem": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
+    "sourceLabel": "Statuspage",
+    "sources": []
+  },
+  {
+    "id": "sp-openai-01M84HKHX73RF7HTVZQ2A9GFXP",
+    "year": 2026,
+    "date": "2026-11-23",
+    "title": "OpenAI: Elevated errors with GPT-6 conversations on paid ChatGPT plans",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "AI Infrastructure",
+    "affected": "OpenAI",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-23",
+    "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
+    "postmortem": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
+    "sourceLabel": "Statuspage",
+    "sources": []
+  },
+  {
+    "id": "sp-openai-01M7T8MRF9SDBDNQ62Z6V156ZZ",
+    "year": 2026,
+    "date": "2026-11-19",
+    "title": "OpenAI: Elevated error rates for gpt-6 Luna API requests",
+    "type": "crash",
+    "severity": "major",
+    "sector": "AI Infrastructure",
+    "affected": "OpenAI",
+    "vectorOrCause": "Service incident (major impact, status: resolved)",
+    "impact": "Resolved 2026-11-19",
+    "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
+    "postmortem": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
+    "sourceLabel": "Statuspage",
+    "sources": []
+  },
+  {
+    "id": "sp-openai-01M7N9VNR6X5SEC90M1YCDB36D",
+    "year": 2026,
+    "date": "2026-11-17",
+    "title": "OpenAI: Costs API data is delayed",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "AI Infrastructure",
+    "affected": "OpenAI",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-18",
+    "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
+    "postmortem": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
+    "sourceLabel": "Statuspage",
+    "sources": []
+  },
+  {
+    "id": "sp-openai-01M7Q99XRGP8T4DWJN8DSZXA1X",
+    "year": 2026,
+    "date": "2026-11-18",
+    "title": "OpenAI: Elevated conversation errors for Free and Go users",
+    "type": "crash",
+    "severity": "notable",
+    "sector": "AI Infrastructure",
+    "affected": "OpenAI",
+    "vectorOrCause": "Service incident (minor impact, status: resolved)",
+    "impact": "Resolved 2026-11-18",
+    "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
+    "postmortem": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
+    "sourceLabel": "Statuspage",
+    "sources": []
   }
 ]
